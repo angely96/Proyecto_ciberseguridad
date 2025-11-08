@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="card">
+    <h2>Bienvenido</h2>
+    <p>Has iniciado sesión correctamente.</p>
+
+    <div style="margin-top:1rem; display:flex; gap:.75rem;">
+        <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit">Cerrar sesión</button>
+        </form>
+        <a href="{% url 'password_change' %}">Cambiar contraseña</a>
+    </div>
+</div>
+{% endblock %}
+

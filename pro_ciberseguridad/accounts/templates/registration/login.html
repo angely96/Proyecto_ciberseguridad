@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Iniciar sesión{% endblock %}
+{% block content %}
+<div class="card">
+    <h2>Iniciar sesión</h2>
+    <p>Puedes usar tu <b>usuario</b> o tu <b>email</b> en el campo "Usuario o email".</p>
+    <form method="post" novalidate>
+        {% csrf_token %}
+        <div>
+        <label>Usuario o email</label><br>
+        {{ form.username }}
+        {% if form.username.errors %}
+            <ul class="errorlist">
+            {% for e in form.username.errors %}<li>{{ e }}</li>{% endfor %}
+            </ul>
+        {% endif %}
+        </div>
+        <div style="margin-top:.7rem">
+        <label>Contraseña</label><br>
+        {{ form.password }}
+        {% if form.password.errors %}
+            <ul class="errorlist">
+            {% for e in form.password.errors %}<li>{{ e }}</li>{% endfor %}
+            </ul>
+        {% endif %}
+        </div>
+        <div class="actions" style="margin-top:1rem">
+        <button type="submit">Ingresar</button>
+        <br><br>        
+        <a href="{% url 'password_reset' %}">¿Olvidaste tu contraseña?</a>
+        <a href="{% url 'register' %}">Crear cuenta</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
